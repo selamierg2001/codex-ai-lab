@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <div class="p-4 grid md:grid-cols-2 gap-4">
+    <div class="bg-gray-800 rounded p-4">
+      <h2 class="text-xl font-bold mb-2">Chat with Admin</h2>
+      <div id="chat-log" class="h-80 overflow-y-auto bg-gray-900 p-2 rounded mb-2"></div>
+      <div class="flex space-x-2">
+        <input id="chat-input" class="flex-1 px-3 py-2 rounded bg-gray-700" placeholder="Reply" />
+        <button id="send-btn" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded">Send</button>
+      </div>
+      <p id="chat-status" class="text-sm text-green-400 mt-2"></p>
+    </div>
+    <div class="bg-gray-800 rounded p-4">
+      <h2 class="text-xl font-bold mb-2">Profile</h2>
+      <form id="profile-form" class="space-y-3">
+        <input id="username" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Username" />
+        <input id="photo" class="w-full px-3 py-2 rounded bg-gray-700" placeholder="Profile photo URL" />
+        <button class="w-full bg-indigo-500 hover:bg-indigo-600 py-2 rounded" type="submit">Update</button>
+      </form>
+      <p id="profile-status" class="text-sm text-green-400 mt-2"></p>
+    </div>
+  </div>
+  <div id="notification" class="hidden fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded shadow"></div>
+  <script src="/static/js/user.js"></script>
+</body>
+</html>
